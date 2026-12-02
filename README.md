@@ -13,7 +13,8 @@ It keeps the original vertical layout and PCB and adds:
 
 - **New 3DS screen glass:** a flat front for a standard New 3DS (2015, small) top-screen replacement lens, 91 × 57 × 1.0 mm.
 - **Nintendo buttons:** pockets for aftermarket New 3DS XL ABXY / D-pad buttons on Nintendo DSi membranes.
-- **Volume and power:** a rocker volume button and a reworked power button.
+- **New 3DS XL Start / Select / Home (optional):** a second front shell takes the Nintendo buttons there too, on small printed adapters.
+- **Volume and power:** a rocker volume button and a reworked power button, also as a two-material version (PETG core, soft TPU cap).
 - **Shoulder buttons:** larger caps with printed V-springs.
 - **Top cover:** a lip that locks the front, plus an edge that closes the gap around the cartridge connector.
 - **Multicolour inlays (optional):** the parts are designed so logos and graphics can be inlaid.
@@ -38,16 +39,26 @@ All STL files in [`stl/`](stl) are already oriented for printing.
 | File | Part | Material | Notes |
 |---|---|---|---|
 | `front.stl` | Front shell | PLA | Glass side down. **Needs supports** under the glass/LCD ledge (build plate only). With Support for PLA as interface material, use a **concentric** interface pattern so short lines do not lift. |
+| `front-new3ds-buttons.stl` | Front shell for New 3DS XL Start / Select / Home buttons (use instead of `front.stl`) | PLA | Same orientation, supports and notes as `front.stl` |
 | `rear-bottom.stl` | Rear shell, bottom part | PLA | Back face down, no supports |
 | `rear-top-cover.stl` | Rear top cover | PLA | Outer face down, no supports |
 | `volume-rocker.stl` | Volume rocker | PLA | As oriented, no supports |
 | `power-button.stl` | Power button | PLA | As oriented, no supports |
+| `volume-rocker-petg.stl` + `volume-rocker-tpu.stl` | Two-material volume rocker (use instead of `volume-rocker.stl`) | PETG + TPU 75A | Load both files as one object with two parts; they share the same coordinates. No supports |
+| `power-button-petg.stl` + `power-button-tpu.stl` | Two-material power button (use instead of `power-button.stl`) | PETG + TPU 75A | Same as above |
 | `dpad-adapter.stl` | Adapter between the New 3DS XL D-pad and the DSi membrane | PLA | Cross side down, supports recommended |
 | `abxy-feet-x4.stl` | Feet under the 4 ABXY caps (press onto the DSi membrane) | PLA | No supports |
+| `start-select-adapters-x2.stl` | Adapters under the New 3DS XL Start and Select buttons (2 in one file), only for `front-new3ds-buttons.stl` | PLA | As oriented, no supports |
+| `home-adapter.stl` | Adapter under the New 3DS XL Home button, only for `front-new3ds-buttons.stl` | PLA | As oriented, no supports |
 | `shoulder-button-left.stl` / `-right.stl` | Shoulder buttons | PLA (PLA Tough recommended) | Cap down, 0.08 mm layers, no supports |
 | `shoulder-spring-left.stl` / `-right.stl` | Shoulder V-springs | **PETG** | No supports. Print with a 0.4 mm nozzle; with a 0.2 mm nozzle add a 5 mm brim. |
 
-Start, Select and Home use the printed buttons from Eli's repository ([`3d/handheld_rev2`](https://github.com/elipsitz/gamebub/tree/main/3d/handheld_rev2), `ExtButtonArray.stl`).
+Start, Select and Home come in two variants:
+
+- **Printed buttons** (`front.stl`): the buttons from Eli's repository ([`3d/handheld_rev2`](https://github.com/elipsitz/gamebub/tree/main/3d/handheld_rev2), `ExtButtonArray.stl`).
+- **New 3DS XL buttons** (`front-new3ds-buttons.stl`): replacement New 3DS XL Start, Select and Home buttons, each sitting on a printed adapter (`start-select-adapters-x2.stl`, `home-adapter.stl`) that presses the PCB switch. The rear parts are the same for both variants.
+
+In the two-material volume rocker and power button, the spring blade and the core are PETG and the part you touch is TPU 75A. They were printed on a Bambu Lab H3C.
 
 ### Print settings used
 
@@ -67,6 +78,25 @@ The two cases from the photos are in [`3mf/`](3mf). In each project all three ca
 
 When you open a project, sync the filaments with your AMS or toolheads, and check that each colour is in the right slot.
 
+## NES-style colour front (STL per colour)
+
+| | |
+|---|---|
+| ![NES-style front](images/nes-front.jpg) | ![NES-style front, screen on](images/nes-front-on.jpg) |
+
+*Printed on a Bambu Lab H3C with 0.4 mm nozzles, with white New 3DS XL buttons.*
+
+[`stl/nes-theme/`](stl/nes-theme) holds `front-new3ds-buttons.stl` split into one STL per filament. Load the four files together as one object with four parts (they share the same coordinates, outer face on the build plate) and assign a filament to each. The rear bottom and the top cover are the plain parts, in white.
+
+| File | Filament | What it is | Inlay depth |
+|---|---|---|---|
+| `front-1-white.stl` | White | Body | |
+| `front-2-grey.stl` | Grey | Button panel | 0.6 mm |
+| `front-3-magenta.stl` | Magenta (or red) | "RETRO BUB" and "FPGA ENTERTAINMENT SYSTEM" | 0.8 mm |
+| `front-4-black.stl` | Black | Line above the panel (1.0 mm deep) and the screen mask under the glass | 1.0 mm |
+
+The small text is 3.3 mm tall. Supports are the same as for `front.stl`.
+
 ## Shoulder buttons
 
 The shoulder buttons sit on printed PETG V-springs, one per side. Each spring fills the full width of the pocket in the rear shell, and the button stem (Ø3.5 mm) goes through the spring and presses the PCB's shoulder switch.
@@ -85,6 +115,7 @@ Besides the Game Bub rev2 PCB, LCD (ER-TFT035IPS-6), battery and speakers from [
 
 - New 3DS (2015, small) top-screen replacement lens, 91 × 57 × 1.0 mm, with black print
 - New 3DS XL replacement ABXY buttons and D-pad
+- Optional, for `front-new3ds-buttons.stl`: New 3DS XL replacement Start, Select and Home buttons
 - Nintendo DSi button membranes (ABXY and D-pad)
 - 9 × M2.5 heat-set brass inserts, 4 mm long, Ø3.5 mm knurl (holes are Ø3.5 × 4.5 mm). Install them with heat, no glue needed.
 - M2.5 screws, the same as in Eli's guide:
@@ -97,7 +128,7 @@ Besides the Game Bub rev2 PCB, LCD (ER-TFT035IPS-6), battery and speakers from [
 
 1. Install the 9 heat-set inserts in the front shell.
 2. Stick the glass into its recess (thin double-sided adhesive or glue), then place the LCD into its pocket behind it.
-3. Insert the speakers. Then place the ABXY caps with their feet, the D-pad with its adapter, and the DSi membranes.
+3. Insert the speakers. Then place the ABXY caps with their feet, the D-pad with its adapter, and the DSi membranes. With `front-new3ds-buttons.stl`, also place the Start, Select and Home buttons with their adapters.
 4. Screw the PCB onto the 3 standoffs (M2.5 × 5). No washers are needed.
 5. Insert the volume rocker and the power button into their slots.
 6. Assemble the shoulder buttons and springs into the rear shell pockets.
